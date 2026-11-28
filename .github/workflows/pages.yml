@@ -11,10 +11,10 @@ concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  # Subir y publicar en el mismo trabajo hace que deploy-pages a veces no vea
+  # el artefacto que acaba de subirse («Found 0 artifact(s)»; actions/deploy-pages#451).
+  # El trabajo de publicación espera a que el de construcción acabe, y entonces sí lo ve.
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -22,5 +22,12 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
