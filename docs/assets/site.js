@@ -4,48 +4,63 @@
   var assetPrefix = d.body.dataset.assetPrefix;
   var EMAIL = 'info@bilbostudios.com';
 
+  // links: the first entry is the main CTA, the rest render as secondary CTAs.
+  // video is optional: games without one show only the poster.
   var GAMES = [
     {
-      id: 'pirates-io', name: 'Pirates.io', platform: 'Poki',
-      url: 'https://poki.com/en/preview/c0222712-afb7-46c8-9af0-6963f43506f1/9701998d-5370-415c-9c97-006fbaf976dc',
+      id: 'pirates-io', name: 'Pirates.io',
+      links: [{ platform: 'Poki', url: 'https://poki.com/en/preview/c0222712-afb7-46c8-9af0-6963f43506f1/9701998d-5370-415c-9c97-006fbaf976dc' }],
       video: assetPrefix + 'games/pirates-io.mp4', cover: assetPrefix + 'games/pirates-io-cover.png',
       genre: { en: 'Naval battle · Multiplayer', es: 'Batalla naval · Multijugador' },
       chip: { en: 'Preview', es: 'Avance' },
       alt: { en: 'Pirates.io — pirate ship sailing a turquoise sea', es: 'Pirates.io — barco pirata navegando por un mar turquesa' }
     },
     {
-      id: 'uninstall-humanity', name: 'Uninstall Humanity', platform: 'Poki',
-      url: 'https://poki.com/en/g/uninstall-humanity',
+      id: 'uninstall-humanity', name: 'Uninstall Humanity',
+      links: [{ platform: 'Poki', url: 'https://poki.com/en/g/uninstall-humanity' }],
       video: assetPrefix + 'games/uninstall-humanity-teaser.mp4', cover: assetPrefix + 'games/uninstall-humanity-cover.webp',
       genre: { en: 'Survival · Robot hordes', es: 'Supervivencia · Hordas de robots' },
       chip: { en: 'New', es: 'Nuevo' }, teaser: true, square: true,
       alt: { en: 'Uninstall Humanity poster — a blue voxel car with robot hordes behind', es: 'Póster de Uninstall Humanity — coche azul de vóxeles con hordas de robots detrás' }
     },
     {
-      id: 'stellar-swarm', name: 'Stellar Swarm', platform: 'CrazyGames',
-      url: 'https://www.crazygames.com/game/stellar-swarm',
+      id: 'stellar-swarm', name: 'Stellar Swarm',
+      links: [
+        { platform: 'CrazyGames', url: 'https://www.crazygames.com/game/stellar-swarm' },
+        { platform: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.bilbostudios.stellarswarm' }
+      ],
       video: assetPrefix + 'games/stellar-swarm.mp4', cover: assetPrefix + 'games/stellar-swarm-cover.jpg',
       genre: { en: 'Space arcade', es: 'Arcade espacial' },
-      alt: { en: 'Stellar Swarm — neon blue spaceship on a violet background', es: 'Stellar Swarm — nave azul de neón sobre fondo violeta' }
+      alt: { en: 'Stellar Swarm — a blue arrow-shaped ship over diagonal blue and white stripes', es: 'Stellar Swarm — una nave azul en forma de flecha sobre franjas diagonales azules y blancas' }
     },
     {
-      id: 'pocket-goal', name: 'Pocket Goal', sub: 'World Cup', platform: 'CrazyGames',
-      url: 'https://www.crazygames.com/game/pocket-goal-world-cup-trj',
+      id: 'pocket-goal', name: 'Pocket Goal', sub: 'World Cup',
+      links: [{ platform: 'CrazyGames', url: 'https://www.crazygames.com/game/pocket-goal-world-cup-trj' }],
       video: assetPrefix + 'games/pocket-goal.mp4', cover: assetPrefix + 'games/pocket-goal-cover.jpg',
       genre: { en: 'Arcade football', es: 'Fútbol arcade' },
       alt: { en: 'Pocket Goal: World Cup — two players facing a ball', es: 'Pocket Goal: World Cup — dos jugadores frente a un balón' }
+    },
+    {
+      id: 'nocturna', name: 'Nocturna',
+      links: [{ platform: 'Poki', url: 'https://poki.com/en/g/nocturna' }],
+      cover: assetPrefix + 'games/nocturna-cover.jpg',
+      genre: { en: 'Arcade racing · Night streets', es: 'Carreras arcade · Calles nocturnas' },
+      alt: { en: 'Nocturna — a white car with a red dragon livery drifting down a rainy Japanese city street at night, under pink neon and cherry blossoms', es: 'Nocturna — un coche blanco con un dragón rojo derrapa por una calle japonesa bajo la lluvia, de noche, entre neones rosas y cerezos en flor' }
     }
   ];
 
   var T = {
-    en: { play: 'Play on ', pause: 'Pause video', resume: 'Play video', copied: 'Copied', press: 'Selected — press ' },
-    es: { play: 'Jugar en ', pause: 'Pausar vídeo', resume: 'Ver vídeo', copied: 'Copiado', press: 'Seleccionado — pulsa ' }
+    en: { play: 'Play on ', pause: 'Pause video', resume: 'Play video', copied: 'Copied', press: 'Selected — press ', newTab: ' (opens in a new tab)', platform: { 'Google Play': 'Get it on Google Play' } },
+    es: { play: 'Jugar en ', pause: 'Pausar vídeo', resume: 'Ver vídeo', copied: 'Copiado', press: 'Seleccionado — pulsa ', newTab: ' (se abre en una pestaña nueva)', platform: { 'Google Play': 'Disponible en Google Play' } }
   };
 
   var $ = function (id) { return d.getElementById(id); };
   var stage = $('stage'), video = $('video'), poster = $('poster'), wipe = $('wipe');
   var title = $('game-title'), kIdx = $('k-idx'), kGenre = $('k-genre'), kChip = $('k-chip');
-  var cta = $('cta'), ctaText = $('cta-text'), teaser = $('teaser');
+  var teaser = $('teaser');
+  // Main CTA plus any secondary CTAs present in the markup (#cta, #cta2, #cta3…).
+  var ctas = [], ctaEl;
+  for (var n = 1; (ctaEl = $(n === 1 ? 'cta' : 'cta' + n)); n++) ctas.push({ a: ctaEl, text: $(n === 1 ? 'cta-text' : 'cta' + n + '-text') });
   var toggle = $('toggle'), toggleText = $('toggle-text'), icPause = $('ic-pause'), icPlay = $('ic-play');
 
   var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -84,9 +99,17 @@
     kGenre.textContent = g.genre[lang];
     kChip.hidden = !g.chip;
     if (g.chip) kChip.textContent = g.chip[lang];
-    cta.href = g.url;
-    ctaText.textContent = T[lang].play + g.platform;
+    ctas.forEach(function (c, i) {
+      var l = g.links[i];
+      c.a.hidden = !l;
+      if (!l) return;
+      var label = T[lang].platform[l.platform] || T[lang].play + l.platform;
+      c.a.href = l.url;
+      c.text.textContent = label;
+      c.a.setAttribute('aria-label', label + ' — ' + g.name + (g.sub ? ': ' + g.sub : '') + T[lang].newTab);
+    });
     teaser.hidden = !g.teaser;
+    toggle.hidden = !g.video;
     tiles.forEach(function (t, i) {
       t.setAttribute('aria-pressed', i === cur ? 'true' : 'false');
       t.querySelector('.bar').style.transform = 'scaleX(0)';
@@ -102,9 +125,10 @@
     icPlay.hidden = !userPaused;
   }
 
-  function wantPlay() { return !userPaused && inView && !d.hidden; }
+  function wantPlay() { return !!GAMES[cur].video && !userPaused && inView && !d.hidden; }
 
   function tryPlay() {
+    if (!GAMES[cur].video) return;
     if (!video.getAttribute('src')) video.src = GAMES[cur].video;
     video.muted = true;
     var p = video.play();
@@ -183,6 +207,7 @@
   });
 
   toggle.addEventListener('click', function () {
+    if (!GAMES[cur].video) return;
     userPaused = !userPaused;
     updateToggle();
     if (userPaused) video.pause(); else tryPlay();
