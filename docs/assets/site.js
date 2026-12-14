@@ -45,7 +45,7 @@
       links: [{ platform: 'Poki', url: 'https://poki.com/en/g/nocturna' }],
       cover: assetPrefix + 'games/nocturna-cover.jpg',
       genre: { en: 'Arcade racing · Night streets', es: 'Carreras arcade · Calles nocturnas' },
-      alt: { en: 'Nocturna — a white car with a red dragon and blue wave livery, seen head-on, drifting down a rainy Japanese city street at night, under pink neon and cherry blossoms, with the title “NOCTURNA” glowing in large white letters above', es: 'Nocturna — un coche blanco con un dragón rojo y olas azules, visto de frente, derrapa por una calle japonesa bajo la lluvia, de noche, entre neones rosas y cerezos en flor, con el título «NOCTURNA» en grandes letras blancas luminosas en lo alto' }
+      alt: { en: 'Nocturna — a close-up of a spinning car wheel with a chrome spoked rim and a red brake caliper, lit by pink neon reflections, with pink and white drift smoke trailing behind it over wet asphalt', es: 'Nocturna — primer plano de una rueda de coche girando, con llanta cromada de radios y pinza de freno roja, iluminada por reflejos de neón rosa, con humo de derrape rosa y blanco tras ella sobre el asfalto mojado' }
     }
   ];
 
