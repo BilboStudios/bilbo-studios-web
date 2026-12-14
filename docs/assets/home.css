@@ -66,6 +66,8 @@ button{font:inherit;color:inherit}
 .cta svg{width:12px;height:14px;transition:transform .2s}
 .cta:hover{background:var(--cream)}
 .cta:hover svg{transform:translateX(3px)}
+.cta-alt{background:rgba(10,28,23,.55);color:var(--cream);box-shadow:inset 0 0 0 1px rgba(241,235,221,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .2s,color .2s,box-shadow .2s}
+.cta-alt:hover{background:rgba(10,28,23,.75);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 .ctl{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;min-width:52px;padding:0 16px;border:1px solid var(--line);background:rgba(10,28,23,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-weight:600;font-size:13px;cursor:pointer;transition:border-color .2s}
 .ctl:hover{border-color:rgba(241,235,221,.45)}
 .ctl svg{width:12px;height:12px;flex:none}
@@ -74,17 +76,17 @@ button{font:inherit;color:inherit}
 [hidden]{display:none!important}
 
 /* Picker */
-.picker{position:absolute;z-index:3;left:0;right:0;bottom:0;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);background:linear-gradient(rgba(10,28,23,.74),rgba(10,28,23,.92));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.picker{position:absolute;z-index:3;left:0;right:0;bottom:0;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);background:linear-gradient(rgba(10,28,23,.74),rgba(10,28,23,.92));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .picker li+li{border-left:1px solid var(--line)}
-.tile{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px;width:100%;height:var(--picker-h);padding:14px 20px;border:0;background:transparent;color:var(--sage);text-align:left;text-decoration:none;cursor:pointer;transition:background .2s}
+.tile{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(10px,1vw,14px);width:100%;height:var(--picker-h);padding:12px clamp(12px,1.4vw,20px);border:0;background:transparent;color:var(--sage);text-align:left;text-decoration:none;cursor:pointer;transition:background .2s}
 .picker li:first-child .tile{padding-left:var(--pad)}
 .tile:focus-visible{outline-offset:-3px}
 .tile:hover{background:rgba(23,54,48,.6)}
-.tile .th{width:clamp(72px,7.6vw,112px);aspect-ratio:16/9;height:auto;object-fit:cover;opacity:.62;transition:opacity .2s}
+.tile .th{width:clamp(60px,6.2vw,112px);aspect-ratio:16/9;height:auto;object-fit:cover;opacity:.62;transition:opacity .2s}
 .tile .tx{display:flex;flex-direction:column;gap:6px;min-width:0}
 .tile .num{font:500 11px/1 var(--mono);letter-spacing:.1em}
 .tile .nm{font-weight:800;font-size:clamp(13px,1.15vw,16px);line-height:1.15;letter-spacing:-.01em;color:var(--cream);opacity:.72;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.tile .pf{font:500 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.tile .pf{font:500 10px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .tile .bar{position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left center}
 .tile[aria-pressed="true"]{background:rgba(31,68,60,.6)}
 .tile[aria-pressed="true"]::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:rgba(255,122,47,.3)}
@@ -119,7 +121,7 @@ button{font:inherit;color:inherit}
   .picker li:first-child .tile{padding-left:8px}
   .tile .th{width:100%}
   .tile .num,.tile .pf{display:none}
-  .tile .nm{font-size:11px;font-weight:700}
+  .tile .nm{font-size:11px;font-weight:700;overflow-wrap:break-word}
   .tile .tx{gap:0}
   .info,.stage.sq .info{max-width:none}
   .stage.sq .title{font-size:clamp(38px,8.2vw,96px)}
@@ -132,6 +134,12 @@ button{font:inherit;color:inherit}
 @media (max-width:560px){
   .ctl .t{display:none}
   .ctl{padding:0}
+  .cta{height:48px;gap:10px;padding:0 16px;font-size:14px}
+  .ctl{height:48px;min-width:48px}
+  .tile{padding:8px 5px;gap:6px}
+  .picker li:first-child .tile{padding-left:5px}
+  .tile .nm{font-size:10px;letter-spacing:-.015em;line-height:1.2;text-align:center}
+  .tile .nm-sub{display:none}
   .navlink{font-size:12px}
   .games a{flex-direction:column;gap:8px}
 }
