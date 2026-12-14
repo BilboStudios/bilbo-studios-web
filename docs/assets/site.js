@@ -29,7 +29,7 @@
         { platform: 'CrazyGames', url: 'https://www.crazygames.com/game/stellar-swarm' },
         { platform: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.bilbostudios.stellarswarm' }
       ],
-      video: assetPrefix + 'games/stellar-swarm.mp4', cover: assetPrefix + 'games/stellar-swarm-cover.jpg',
+      video: assetPrefix + 'games/stellar-swarm.mp4?v=trailer-1', cover: assetPrefix + 'games/stellar-swarm-cover.jpg',
       genre: { en: 'Space arcade', es: 'Arcade espacial' },
       alt: { en: 'Stellar Swarm — a blue arrow-shaped ship over diagonal blue and white stripes', es: 'Stellar Swarm — una nave azul en forma de flecha sobre franjas diagonales azules y blancas' }
     },
